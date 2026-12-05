@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ゆうの余白：大學期間作品的互動展覽，包含編排、App、攝影、遊戲、3D 模型、3D 場景與影片。" />
+    <meta name="description" content="ゆうの余白：大學期間作品的互動展覽，包含編排、App、攝影、遊戲、3D 模型與 3D 場景。" />
     <meta name="theme-color" content="#f1e3d2" />
     <title>ゆうの余白｜個人作品集</title>
     <script src="./src/scripts/theme.js"></script>
@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&amp;display=swap" />
     <link rel="stylesheet" href="./src/styles/site.css" />
-    <link rel="preload" as="image" href="./public/classroom/assets/poster_day.webp" />
+    <link rel="preload" as="image" href="./public/layers/assets/poster_day.webp" />
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
     <script src="./src/scripts/motion.js" defer></script>
     <script src="./src/scripts/main.js" defer></script>
@@ -48,7 +48,7 @@
           <div class="hero-card" data-glass>
             <p class="eyebrow">PORTFOLIO / 互動展覽</p>
             <h1 id="hero-title" class="site-title" lang="ja">ゆうの余白</h1>
-            <p class="hero-lead">大學期間的作品展。編排、App、攝影、遊戲、模型、3D 場景與影片，依光線慢慢看。</p>
+            <p class="hero-lead">大學期間的作品展。編排、App、攝影、遊戲、模型與 3D 場景，依光線慢慢看。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#work">進入展覽</a>
               <a class="button" href="#category-title">作品分類</a>
@@ -68,7 +68,6 @@
             <button class="category-tag" type="button" data-filter="game" aria-pressed="false" aria-controls="work" style="--order:3"><span class="category-paper"><span class="category-number" aria-hidden="true">04</span><span class="category-name">遊戲</span></span></button>
             <button class="category-tag" type="button" data-filter="model" aria-pressed="false" aria-controls="work" style="--order:4"><span class="category-paper"><span class="category-number" aria-hidden="true">05</span><span class="category-name">模型</span></span></button>
             <button class="category-tag" type="button" data-filter="scene" aria-pressed="false" aria-controls="work" style="--order:5"><span class="category-paper"><span class="category-number" aria-hidden="true">06</span><span class="category-name"><span class="category-3d">3D</span>場景</span></span></button>
-            <button class="category-tag" type="button" data-filter="film" aria-pressed="false" aria-controls="work" style="--order:6"><span class="category-paper"><span class="category-number" aria-hidden="true">07</span><span class="category-name">影片</span></span></button>
           </div>
         </section>
 
@@ -273,10 +272,30 @@
           </div>
           <div class="info-card reveal" data-glass>
             <dl class="info-list">
-              <div><dt>就讀科系</dt><dd data-todo>待補充</dd></div>
-              <div><dt>目標職位</dt><dd data-todo>待補充</dd></div>
-              <div><dt>一句話介紹</dt><dd data-todo>待補充</dd></div>
-              <div><dt>核心專長</dt><dd data-todo>待補充</dd></div>
+              <div><dt>就讀科系</dt><dd>朝陽科技大學 資訊管理系 數位多媒體組</dd></div>
+              <div><dt>核心專長</dt><dd>
+                <ul class="skill-chips" aria-label="程式語言">
+                  <li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Rust</li>
+                </ul>
+                <div class="cert-list">
+                  <details class="cert">
+                    <summary>Autodesk Certified User: Maya®</summary>
+                    <img src="./public/assets/certs/maya.webp" width="1430" height="1105" loading="lazy" decoding="async" alt="Autodesk Certified User: Maya 證書" />
+                  </details>
+                  <details class="cert">
+                    <summary>Graphic Design &amp; Illustration Using Adobe Illustrator</summary>
+                    <img src="./public/assets/certs/illustrator.webp" width="1430" height="1105" loading="lazy" decoding="async" alt="Adobe Illustrator 證書" />
+                  </details>
+                  <details class="cert">
+                    <summary>Visual Design Using Adobe Photoshop</summary>
+                    <img src="./public/assets/certs/photoshop.webp" width="1430" height="1105" loading="lazy" decoding="async" alt="Adobe Photoshop 證書" />
+                  </details>
+                  <details class="cert">
+                    <summary>Visual Design</summary>
+                    <img src="./public/assets/certs/visual-design.webp" width="1430" height="1105" loading="lazy" decoding="async" alt="Visual Design 證書" />
+                  </details>
+                </div>
+              </dd></div>
             </dl>
           </div>
         </section>
@@ -288,9 +307,7 @@
           </div>
           <div class="info-card reveal" data-glass>
             <dl class="info-list">
-              <div><dt>Email</dt><dd data-todo>待補充</dd></div>
-              <div><dt>社群／專業平台</dt><dd data-todo>待補充</dd></div>
-              <div><dt>履歷</dt><dd data-todo>待補充</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:Pity0125@gmail.com">Pity0125@gmail.com</a></dd></div>
             </dl>
           </div>
         </section>

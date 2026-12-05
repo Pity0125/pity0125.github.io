@@ -46,7 +46,7 @@
     };
     resultFrame = requestAnimationFrame(check);
   };
-  const labels = { all: '全部', layout: '編排', app: 'App', photography: '攝影', game: '遊戲', model: '模型', scene: '3D 場景', film: '影片' };
+  const labels = { all: '全部', layout: '編排', app: 'App', photography: '攝影', game: '遊戲', model: '模型', scene: '3D 場景' };
   let selectionVersion = 0;
   buttons.forEach((button) => button.addEventListener('click', async () => {
     const version = ++selectionVersion;

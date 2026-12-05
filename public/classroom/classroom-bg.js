@@ -62,16 +62,13 @@ const BAKED_FRAG = /* glsl */`
     #include <colorspace_fragment>
   }`;
 
-// sheer curtains: the clean Cycles still is projected from the base camera onto the curtain mesh (rest pose),
-// so the see-through look (frames, tree, sky behind the fabric) matches the render while the cloth sways
+// sheer curtains: plain translucent white cloth (soft folds, slightly bluer and dimmer at night)
 const CURTAIN_VERT = /* glsl */`
   uniform float uTime;
   uniform float uSway;
   uniform vec2 uSwayRange;
-  uniform mat4 uProj;        // base camera (overscan frame) view-projection
-  varying vec4 vProj;
+  varying vec3 vWorld;
   void main() {
-    vProj = uProj * modelMatrix * vec4(position, 1.0);
     vec3 p = position;
     if (uSway > 0.0) {
       float w = clamp((uSwayRange.x - p.y) / (uSwayRange.x - uSwayRange.y), 0.0, 1.0);
@@ -80,21 +77,24 @@ const CURTAIN_VERT = /* glsl */`
       p.x += (sin(uTime * 0.85 + ph) * 0.045 + sin(uTime * 2.05 + ph * 2.3 + p.y * 3.0) * 0.012) * w * uSway;
       p.z += sin(uTime * 0.63 + ph * 0.8) * 0.022 * w * uSway;
     }
+    vWorld = (modelMatrix * vec4(p, 1.0)).xyz;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }`;
 
 const CURTAIN_FRAG = /* glsl */`
-  uniform sampler2D uMapA;
-  uniform sampler2D uMapB;
-  uniform float uMix;
-  uniform vec4 uRect;        // u0, v0, u1, v1 of the texture inside the overscan frame (v up)
-  varying vec4 vProj;
+  uniform float uNight;
+  uniform vec2 uSwayRange;
+  uniform float uOpacity;
+  varying vec3 vWorld;
   void main() {
-    vec2 s = vProj.xy / vProj.w * 0.5 + 0.5;
-    vec2 t = (s - uRect.xy) / (uRect.zw - uRect.xy);
-    t.y = 1.0 - t.y;
-    vec3 c = mix(texture2D(uMapA, t).rgb, texture2D(uMapB, t).rgb, uMix);
-    gl_FragColor = vec4(c, 1.0);
+    float fold = 0.5 + 0.5 * sin(vWorld.z * 15.0 + vWorld.y * 1.1 + 0.7 * sin(vWorld.z * 4.3 + vWorld.y * 0.8));
+    float fine = 0.5 + 0.5 * sin(vWorld.z * 41.0 + vWorld.y * 2.3);
+    float h = clamp((uSwayRange.x - vWorld.y) / (uSwayRange.x - uSwayRange.y), 0.0, 1.0);
+    vec3 dayCol = vec3(1.0, 0.93, 0.83) * (0.86 + 0.14 * fold);
+    vec3 nightCol = vec3(0.50, 0.58, 0.86) * (0.7 + 0.3 * fold);
+    vec3 col = mix(dayCol, nightCol, uNight);
+    float alpha = (0.2 + 0.22 * fold + 0.05 * fine) * mix(0.9, 1.0, h);
+    gl_FragColor = vec4(col, alpha * uOpacity);
     #include <colorspace_fragment>
   }`;
 
@@ -283,7 +283,7 @@ export async function createClassroomBackground(container, options = {}) {
   const draco = new DRACOLoader().setDecoderPath(o.dracoPath);
   const gltfLoader = new GLTFLoader().setDRACOLoader(draco);
   const variants = {};
-  const projectedCurtains = !!(info.curtainRect && info.textures.day.curtains);
+  const projectedCurtains = false;                    // curtains are now plain translucent cloth, no projected still
   function loadVariant(v) {
     if (!variants[v]) {
       const t = info.textures[v];
@@ -328,23 +328,23 @@ export async function createClassroomBackground(container, options = {}) {
       vertexShader: BAKED_VERT, fragmentShader: BAKED_FRAG, side,
     }), 'uMapA', 'uMapB', key);
   }
+  const curtainUniforms = { uNight: { value: mode === 'night' ? 1 : 0 } };
   function curtainMaterial(sway) {
-    return track(new THREE.ShaderMaterial({
+    return new THREE.ShaderMaterial({
       uniforms: {
-        uTime: uniforms.uTime, uMix: uniforms.uMix,
-        uMapA: { value: first.curtains }, uMapB: { value: first.curtains },
+        uTime: uniforms.uTime, uNight: curtainUniforms.uNight, uOpacity: { value: 1 },
         uSway: { value: sway ? 1 : 0 }, uSwayRange: { value: swayRange },
-        uProj: { value: fxMatrix }, uRect: { value: new THREE.Vector4(...info.curtainRect) },
       },
       vertexShader: CURTAIN_VERT, fragmentShader: CURTAIN_FRAG, side: THREE.DoubleSide,
-    }), 'uMapA', 'uMapB', 'curtains');
+      transparent: true, depthWrite: false,
+    });
   }
   gltf.scene.traverse((n) => {
     if (!n.isMesh) return;
     if (n.name.startsWith('Web_Outside')) n.material = bakedMaterial('outside', false, THREE.DoubleSide);
     else if (n.name.startsWith('Web_Curtains')) {
-      n.material = projectedCurtains ? curtainMaterial(!reducedMotion)
-        : bakedMaterial('room', !reducedMotion, THREE.DoubleSide);   // older assets: curtains in the atlas
+      n.material = curtainMaterial(!reducedMotion);
+      n.renderOrder = 4;
     }
     else n.visible = false;               // the old room atlas is replaced by the new room models below
     n.frustumCulled = false;
@@ -470,6 +470,7 @@ export async function createClassroomBackground(container, options = {}) {
       night = THREE.MathUtils.lerp(transition.nightFrom, transition.nightTo, ease(k));
       if (k >= 1) finishTransition();
     }
+    curtainUniforms.uNight.value = night;
     if (dustMat) dustMat.uniforms.uColor.value.copy(dustDay).lerp(dustNight, night);
 
     if (animate && o.parallax > 0) {
