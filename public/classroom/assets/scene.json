@@ -1,0 +1,87 @@
+{
+  "generator": "blender/bake_web.py",
+  "camera": {
+    "position": [
+      3.55,
+      1.12,
+      -1.0
+    ],
+    "quaternion": [
+      0.017386,
+      0.087142,
+      -0.001521,
+      0.996043
+    ],
+    "fov": 61.5551,
+    "aspect": 1.7777777777777777,
+    "overscan": 1.08,
+    "near": 0.05,
+    "far": 60
+  },
+  "textures": {
+    "day": {
+      "outside": "textures/outside_day.webp",
+      "fx": "textures/fx_day.webp",
+      "curtains": "textures/curtains_day.webp",
+      "curtains_small": "textures/curtains_day_small.webp",
+      "poster": "poster_day.webp",
+      "poster_small": "poster_day_small.webp",
+      "room_arch": "textures/room_day_arch.webp",
+      "room_arch_small": "textures/room_day_arch_small.webp",
+      "room_furn": "textures/room_day_furn.webp",
+      "room_furn_small": "textures/room_day_furn_small.webp",
+      "room_parq": "textures/room_day_parq.webp",
+      "room_parq_small": "textures/room_day_parq_small.webp"
+    },
+    "night": {
+      "outside": "textures/outside_night.webp",
+      "fx": "textures/fx_night.webp",
+      "curtains": "textures/curtains_night.webp",
+      "curtains_small": "textures/curtains_night_small.webp",
+      "poster": "poster_night.webp",
+      "poster_small": "poster_night_small.webp",
+      "room_arch": "textures/room_night_arch.webp",
+      "room_arch_small": "textures/room_night_arch_small.webp",
+      "room_furn": "textures/room_night_furn.webp",
+      "room_furn_small": "textures/room_night_furn_small.webp",
+      "room_parq": "textures/room_night_parq.webp",
+      "room_parq_small": "textures/room_night_parq_small.webp"
+    }
+  },
+  "curtains": {
+    "top": 2.62,
+    "bottom": 0.9
+  },
+  "curtainRect": [
+    0.0,
+    0.422508,
+    0.412297,
+    0.942765
+  ],
+  "room": {
+    "min": [
+      0.05,
+      0.05,
+      -0.05
+    ],
+    "max": [
+      7.15,
+      2.9,
+      -8.95
+    ]
+  },
+  "lightDir": {
+    "day": [
+      0.63134,
+      -0.30549,
+      -0.7128
+    ],
+    "night": [
+      0.52199,
+      -0.38145,
+      -0.7629
+    ]
+  },
+  "fxDistance": 4.0,
+  "roomModel": "room.glb"
+}

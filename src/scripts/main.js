@@ -1,15 +1,26 @@
-// 共用頁面行為。作品內容與正式互動將在確認需求後加入。
+// 共用頁面行為：年份、區塊進場。
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-// 完成或開始操作後永久結束導覽進場，不隨焦點移出而重播。
-const header = document.querySelector('.site-header');
-if (header) {
-  const settleHeader = () => header.classList.add('is-settled');
-  header.addEventListener('focusin', settleHeader, { once: true });
-  header.addEventListener('pointerdown', settleHeader, { once: true });
-  header.addEventListener('animationend', (event) => {
-    if (event.animationName === 'header-item-arrive' && event.target.matches('.theme-toggle')) settleHeader();
+// 區塊進入畫面時淡入。減少動態效果時由 CSS 直接顯示；不支援 IntersectionObserver 時一律顯示。
+const revealItems = [...document.querySelectorAll('.reveal')];
+const showAll = () => revealItems.forEach((item) => item.classList.add('is-in'));
+if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  showAll();
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  revealItems.forEach((item) => observer.observe(item));
+  // 從網址錨點直接跳到下方時，所有已經超過視窗的區塊也要顯示。
+  window.addEventListener('hashchange', () => {
+    revealItems.forEach((item) => {
+      if (item.getBoundingClientRect().top < window.innerHeight) item.classList.add('is-in');
+    });
   });
 }

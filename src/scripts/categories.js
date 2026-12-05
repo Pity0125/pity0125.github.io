@@ -104,7 +104,7 @@
     element.prepend(cord);
     element.classList.add('has-soft-cord');
     return { element, paper: element.querySelector('.category-paper'), path, index,
-      length: 75, angle: 0, velocity: 0, paperAngle: 0, paperVelocity: 0 };
+      length: 75, chordAngle: 0, angle: 0, velocity: 0, paperAngle: 0, paperVelocity: 0 };
   });
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   let windFrame = 0;
@@ -114,12 +114,23 @@
   const measureCords = () => chimes.forEach((chime) => {
     chime.length = parseFloat(getComputedStyle(chime.element).getPropertyValue('--cord')) + 17;
   });
+  // 繩子是一條張緊的線：紙籤沿著繩子方向懸掛，繩尾順著紙籤的軸線進入孔位，
+  // 只有在被推動時才有一點點彎曲，避免看起來像橡皮筋甩動。
   const renderChime = (chime) => {
-    const x = -Math.sin(chime.angle * Math.PI / 180) * chime.length * 0.8;
-    const lift = chime.length - Math.sqrt(chime.length ** 2 - x ** 2);
-    const endY = 100 - lift / chime.length * 100;
-    const bend = clamp(-chime.velocity * 0.42, -16, 16);
-    chime.path.setAttribute('d', `M 50 0 C ${50 + x * 0.2 + bend} 32, ${50 + x * 0.8 - bend * 0.45} ${endY * 0.76}, ${50 + x} ${endY}`);
+    const L = chime.length;
+    const x = -Math.sin(chime.angle * Math.PI / 180) * L * 0.8;
+    const lift = L - Math.sqrt(L ** 2 - x ** 2);
+    const endPx = L - lift;
+    const phi = chime.paperAngle * Math.PI / 180;
+    const handle = L * 0.38;
+    const bow = clamp(-chime.velocity * 0.05, -4, 4);
+    const toY = (px) => (px / L) * 100;
+    const c1x = 50 + bow;
+    const c1y = toY(L * 0.3);
+    const c2x = 50 + x + Math.sin(phi) * handle;
+    const c2y = toY(endPx - Math.cos(phi) * handle);
+    chime.path.setAttribute('d', `M 50 0 C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${(50 + x).toFixed(2)} ${toY(endPx).toFixed(2)}`);
+    chime.chordAngle = Math.atan2(-x, endPx) * 180 / Math.PI;
     chime.paper.style.transform = `translate(${x.toFixed(3)}px, ${(-lift).toFixed(3)}px) rotate(${chime.paperAngle.toFixed(3)}deg)`;
   };
   const stopWind = () => {
@@ -143,9 +154,9 @@
     chimes.forEach((chime) => {
       const breeze = Math.sin(now / (1100 + chime.index * 83) + chime.index * 1.7) * 4;
       for (let step = 0; step < steps; step++) {
-        chime.velocity += (18 * (breeze - chime.angle) - 2.6 * chime.velocity) * dt;
+        chime.velocity += (16 * (breeze - chime.angle) - 3.4 * chime.velocity) * dt;
         chime.angle = clamp(chime.angle + chime.velocity * dt, -18, 18);
-        chime.paperVelocity += (28 * (chime.angle * 0.85 - chime.paperAngle) - 4 * chime.paperVelocity) * dt;
+        chime.paperVelocity += (34 * ((chime.chordAngle || 0) - chime.paperAngle) - 8 * chime.paperVelocity) * dt;
         chime.paperAngle = clamp(chime.paperAngle + chime.paperVelocity * dt, -20, 20);
       }
       renderChime(chime);

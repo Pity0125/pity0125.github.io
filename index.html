@@ -3,87 +3,174 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="個人作品集網站，正在整理作品與設計方向。" />
+    <meta name="description" content="ゆうの余白：大學期間作品的互動展覽，包含編排、App、攝影、遊戲、3D 模型、3D 場景與影片。" />
+    <meta name="theme-color" content="#f1e3d2" />
     <title>ゆうの余白｜個人作品集</title>
     <script src="./src/scripts/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&amp;display=swap" />
-    <link rel="stylesheet" href="./src/styles/tokens.css" />
-    <link rel="stylesheet" href="./src/styles/base.css" />
-    <link rel="stylesheet" href="./src/styles/motion.css" />
-    <link rel="stylesheet" href="./src/styles/gallery.css" />
-    <link rel="stylesheet" href="./src/styles/models.css" />
-    <link rel="stylesheet" href="./src/styles/scene.css" />
-    <link rel="stylesheet" href="./src/styles/categories.css" />
-    <link rel="stylesheet" href="./src/styles/night-sky.css" />
-    <link rel="stylesheet" href="./src/styles/daylight.css" />
+    <link rel="stylesheet" href="./src/styles/site.css" />
+    <link rel="preload" as="image" href="./public/classroom/assets/poster_day.webp" />
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
     <script src="./src/scripts/motion.js" defer></script>
     <script src="./src/scripts/main.js" defer></script>
     <script src="./src/scripts/gallery.js" defer></script>
     <script src="./src/scripts/models.js" defer></script>
     <script src="./src/scripts/scene.js" defer></script>
+    <script src="./src/scripts/app.js" defer></script>
     <script src="./src/scripts/categories.js" defer></script>
-    <script src="./src/scripts/night-sky.js" defer></script>
-    <script src="./src/scripts/daylight.js" defer></script>
+    <script type="module" src="./src/scripts/stage.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要內容</a>
-    <header class="site-header">
-      <a class="brand" href="#home" lang="ja">ゆうの余白</a>
-      <nav aria-label="主要導覽">
-        <a href="#work">作品</a>
-        <a href="#about">關於我</a>
-        <a href="#contact">聯絡</a>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
-        <span data-theme-icon aria-hidden="true">☾</span>
-        <span data-theme-label>夜色</span>
-      </button>
-    </header>
-    <main id="main">
-      <section id="home" class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">PORTFOLIO / 準備中</p>
-        <h1 id="hero-title" class="site-title" lang="ja">ゆうの余白</h1>
-      </section>
-      <section class="categories" aria-labelledby="category-title">
-        <div class="category-heading">
-          <h2 id="category-title">作品分類</h2>
-          <button class="category-reset" type="button" data-filter="all" aria-pressed="true" aria-controls="work">全部作品</button>
+
+    <!-- 背景：Blender 烘焙的 3D 教室由 stage.js 載入；載入前或失敗時顯示靜態圖。皆不可點擊、對輔助工具隱藏。 -->
+    <div class="stage-fallback" aria-hidden="true"></div>
+    <div id="classroom-bg" aria-hidden="true"></div>
+
+    <div class="page">
+      <header class="site-header" data-glass>
+        <a class="brand" href="#home" lang="ja">ゆうの余白</a>
+        <nav aria-label="主要導覽">
+          <a href="#work">作品</a>
+          <a href="#about">關於我</a>
+          <a href="#contact">聯絡</a>
+        </nav>
+        <div class="tone-switch" role="group" aria-label="切換光線" hidden>
+          <button type="button" data-tone="day" aria-pressed="true"><span aria-hidden="true">☀</span> 黃昏</button>
+          <button type="button" data-tone="night" aria-pressed="false"><span aria-hidden="true">☾</span> 月夜</button>
         </div>
-        <div class="category-list" role="group" aria-label="依作品類型篩選">
-          <button class="category-tag" type="button" data-filter="layout" aria-pressed="false" aria-controls="work" style="--order:0"><span class="category-paper"><span class="category-number" aria-hidden="true">01</span><span class="category-name">編排</span></span></button>
-          <button class="category-tag" type="button" data-filter="app" aria-pressed="false" aria-controls="work" style="--order:1"><span class="category-paper"><span class="category-number" aria-hidden="true">02</span><span class="category-name category-latin">App</span></span></button>
-          <button class="category-tag" type="button" data-filter="photography" aria-pressed="false" aria-controls="work" style="--order:2"><span class="category-paper"><span class="category-number" aria-hidden="true">03</span><span class="category-name">攝影</span></span></button>
-          <button class="category-tag" type="button" data-filter="game" aria-pressed="false" aria-controls="work" style="--order:3"><span class="category-paper"><span class="category-number" aria-hidden="true">04</span><span class="category-name">遊戲</span></span></button>
-          <button class="category-tag" type="button" data-filter="model" aria-pressed="false" aria-controls="work" style="--order:4"><span class="category-paper"><span class="category-number" aria-hidden="true">05</span><span class="category-name">模型</span></span></button>
-          <button class="category-tag" type="button" data-filter="scene" aria-pressed="false" aria-controls="work" style="--order:5"><span class="category-paper"><span class="category-number" aria-hidden="true">06</span><span class="category-name"><span class="category-3d">3D</span>場景</span></span></button>
-          <button class="category-tag" type="button" data-filter="film" aria-pressed="false" aria-controls="work" style="--order:6"><span class="category-paper"><span class="category-number" aria-hidden="true">07</span><span class="category-name">影片</span></span></button>
-        </div>
-      </section>
-      <section id="work" class="content-section" aria-labelledby="work-title">
-        <p class="eyebrow">01 / SELECTED WORK</p>
-        <h2 id="work-title">精選作品</h2>
-        <p class="filter-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
-        <article class="project-gallery" data-category="layout" aria-labelledby="pccs-title" tabindex="0">
-          <div class="project-heading">
-            <div>
-              <p class="eyebrow">視覺編排 / 01</p>
-              <h3 id="pccs-title">日本色研 PCCS 排版</h3>
+      </header>
+
+      <main id="main">
+        <section id="home" class="hero" aria-labelledby="hero-title">
+          <div class="hero-card" data-glass>
+            <p class="eyebrow">PORTFOLIO / 互動展覽</p>
+            <h1 id="hero-title" class="site-title" lang="ja">ゆうの余白</h1>
+            <p class="hero-lead">大學期間的作品展。編排、App、攝影、遊戲、模型、3D 場景與影片，依光線慢慢看。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">進入展覽</a>
+              <a class="button" href="#category-title">作品分類</a>
             </div>
-            <span class="project-tag">色彩・編排</span>
           </div>
-          <p class="gallery-intro">十張畫面，收藏色彩的不同表情。</p>
-          <div class="gallery-carousel" aria-label="PCCS 圖片輪播" aria-roledescription="輪播">
-            <button class="gallery-card" data-position="0" type="button" aria-label="放大檢視 PCCS 排版第 1 張">
-              <img src="./public/assets/projects/pccs-layout/page-01.png" width="1754" height="1240" alt="日本色研 PCCS 排版，第 1 張" />
-            </button>
+        </section>
+
+        <section class="categories" aria-labelledby="category-title">
+          <div class="category-heading" data-glass>
+            <h2 id="category-title">作品分類</h2>
+            <button class="category-reset" type="button" data-filter="all" aria-pressed="true" aria-controls="work">全部作品</button>
           </div>
-          <p class="gallery-status" role="status" aria-live="polite" aria-atomic="true">01 / 10</p>
-          <p class="gallery-hint">點選兩側圖片翻頁，點選中央圖片放大欣賞。</p>
-          <noscript><p>啟用 JavaScript 後可切換圖片與放大檢視。</p></noscript>
-        </article>
-        <!-- MODEL CARDS START -->
+          <div class="category-list" role="group" aria-label="依作品類型篩選">
+            <button class="category-tag" type="button" data-filter="layout" aria-pressed="false" aria-controls="work" style="--order:0"><span class="category-paper"><span class="category-number" aria-hidden="true">01</span><span class="category-name">編排</span></span></button>
+            <button class="category-tag" type="button" data-filter="app" aria-pressed="false" aria-controls="work" style="--order:1"><span class="category-paper"><span class="category-number" aria-hidden="true">02</span><span class="category-name category-latin">App</span></span></button>
+            <button class="category-tag" type="button" data-filter="photography" aria-pressed="false" aria-controls="work" style="--order:2"><span class="category-paper"><span class="category-number" aria-hidden="true">03</span><span class="category-name">攝影</span></span></button>
+            <button class="category-tag" type="button" data-filter="game" aria-pressed="false" aria-controls="work" style="--order:3"><span class="category-paper"><span class="category-number" aria-hidden="true">04</span><span class="category-name">遊戲</span></span></button>
+            <button class="category-tag" type="button" data-filter="model" aria-pressed="false" aria-controls="work" style="--order:4"><span class="category-paper"><span class="category-number" aria-hidden="true">05</span><span class="category-name">模型</span></span></button>
+            <button class="category-tag" type="button" data-filter="scene" aria-pressed="false" aria-controls="work" style="--order:5"><span class="category-paper"><span class="category-number" aria-hidden="true">06</span><span class="category-name"><span class="category-3d">3D</span>場景</span></span></button>
+            <button class="category-tag" type="button" data-filter="film" aria-pressed="false" aria-controls="work" style="--order:6"><span class="category-paper"><span class="category-number" aria-hidden="true">07</span><span class="category-name">影片</span></span></button>
+          </div>
+        </section>
+
+        <section id="work" class="content-section" aria-labelledby="work-title">
+          <div class="section-head reveal" data-glass>
+            <p class="eyebrow">01 / SELECTED WORK</p>
+            <h2 id="work-title">精選作品</h2>
+          </div>
+          <p class="filter-status" data-glass role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+          <article class="project-gallery" data-glass data-category="layout" aria-labelledby="pccs-title" tabindex="0">
+            <div class="project-heading">
+              <div>
+                <p class="eyebrow">視覺編排 / 01</p>
+                <h3 id="pccs-title">日本色研 PCCS 排版</h3>
+              </div>
+              <span class="project-tag">色彩・編排</span>
+            </div>
+            <p class="gallery-intro">十張畫面，收藏色彩的不同表情。</p>
+            <div class="gallery-carousel" aria-label="PCCS 圖片輪播" aria-roledescription="輪播">
+              <button class="gallery-card" data-position="0" type="button" aria-label="放大檢視 PCCS 排版第 1 張">
+                <img src="./public/assets/projects/pccs-layout/page-01.png" width="1754" height="1240" alt="日本色研 PCCS 排版，第 1 張" />
+              </button>
+            </div>
+            <p class="gallery-status" role="status" aria-live="polite" aria-atomic="true">01 / 10</p>
+            <p class="gallery-hint">點選兩側圖片翻頁，點選中央圖片放大欣賞。</p>
+            <noscript><p>啟用 JavaScript 後可切換圖片與放大檢視。</p></noscript>
+          </article>
+
+          <article class="app-project" data-glass data-category="app" aria-labelledby="app-title">
+            <div class="project-heading">
+              <div class="app-title-row"><img class="app-icon" src="./public/assets/projects/stillfeather/icon.png" width="56" height="56" alt="" /><div><p class="eyebrow">APP / Windows 桌面應用</p><h3 id="app-title">Stillfeather 羽檔</h3></div></div>
+              <span class="project-tag">檔案管理器</span>
+            </div>
+            <p class="gallery-intro">輕盈、安靜的 Windows 檔案管理器：雙欄與分頁、相片欄位、批次改名、自訂主題，操作都盡量留給鍵盤與一點巧思。</p>
+            <div class="scene-switcher" role="group" aria-label="切換 Stillfeather 畫面">
+              <button class="gallery-button" type="button" data-app-target="app-demo" aria-pressed="true" aria-controls="app-demo">▷ 操作展示</button>
+              <button class="gallery-button" type="button" data-app-target="app-preview" aria-pressed="false" aria-controls="app-preview">空白鍵預覽</button>
+              <button class="gallery-button" type="button" data-app-target="app-main" aria-pressed="false" aria-controls="app-main">主視窗</button>
+              <button class="gallery-button" type="button" data-app-target="app-batch" aria-pressed="false" aria-controls="app-batch">批次改名</button>
+              <button class="gallery-button" type="button" data-app-target="app-photo" aria-pressed="false" aria-controls="app-photo">相片欄位</button>
+              <button class="gallery-button" type="button" data-app-target="app-search" aria-pressed="false" aria-controls="app-search">搜尋</button>
+              <button class="gallery-button" type="button" data-app-target="app-color" aria-pressed="false" aria-controls="app-color">選色</button>
+              <button class="gallery-button" type="button" data-app-target="app-themes" aria-pressed="false" aria-controls="app-themes">主題</button>
+            </div>
+            <div class="app-stage">
+              <div id="app-demo" class="app-panel">
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/demo.gif" data-model-name="Stillfeather · ▷ 操作展示" data-preview-kind="App" aria-label="放大檢視：▷ 操作展示"><img src="./public/assets/projects/stillfeather/demo.gif" alt="Stillfeather 操作展示動畫" loading="eager" /></button>
+              </div>
+              <div id="app-preview" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/space-preview.gif" data-model-name="Stillfeather · 空白鍵預覽" data-preview-kind="App" aria-label="放大檢視：空白鍵預覽"><img src="./public/assets/projects/stillfeather/space-preview.gif" alt="按空白鍵快速預覽檔案" loading="lazy" /></button>
+              </div>
+              <div id="app-main" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/main-window.png" data-model-name="Stillfeather · 主視窗" data-preview-kind="App" aria-label="放大檢視：主視窗"><img src="./public/assets/projects/stillfeather/main-window.png" alt="Stillfeather 主視窗：亮色與暗色主題、雙欄與分頁" loading="lazy" /></button>
+              </div>
+              <div id="app-batch" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/batch-rename.png" data-model-name="Stillfeather · 批次改名" data-preview-kind="App" aria-label="放大檢視：批次改名"><img src="./public/assets/projects/stillfeather/batch-rename.png" alt="批次重新命名，即時顯示改名前後對照" loading="lazy" /></button>
+              </div>
+              <div id="app-photo" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/photo-columns.png" data-model-name="Stillfeather · 相片欄位" data-preview-kind="App" aria-label="放大檢視：相片欄位"><img src="./public/assets/projects/stillfeather/photo-columns.png" alt="相片資料夾的拍攝日期與尺寸欄位" loading="lazy" /></button>
+              </div>
+              <div id="app-search" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/search.png" data-model-name="Stillfeather · 搜尋" data-preview-kind="App" aria-label="放大檢視：搜尋"><img src="./public/assets/projects/stillfeather/search.png" alt="以拍攝日期等條件搜尋" loading="lazy" /></button>
+              </div>
+              <div id="app-color" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/color-picker.png" data-model-name="Stillfeather · 選色" data-preview-kind="App" aria-label="放大檢視：選色"><img src="./public/assets/projects/stillfeather/color-picker.png" alt="Stillfeather 自己的選色視窗" loading="lazy" /></button>
+              </div>
+              <div id="app-themes" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/stillfeather/themes.jpg" data-model-name="Stillfeather · 主題" data-preview-kind="App" aria-label="放大檢視：主題"><img src="./public/assets/projects/stillfeather/themes.jpg" alt="多款主題配色" loading="lazy" /></button>
+              </div>
+            </div>
+            <p class="gallery-hint">點選圖片可放大檢視。</p>
+            <div class="app-links">
+              <a class="button button-primary" href="https://github.com/pity0125/Stillfeather" target="_blank" rel="noopener">在 GitHub 查看 ↗</a>
+            </div>
+            <details class="app-details">
+              <summary>詳細說明</summary>
+              <div class="app-details-body">
+                <p>以 Rust 打造的原生 Windows 檔案管理器，目標是安靜、簡潔、有效率。專案以 GPL-3.0 公開在 GitHub。</p>
+                <h4>瀏覽與分頁</h4>
+                <ul>
+                  <li>雙欄檢視與分頁，分頁可拖出成獨立視窗，Ctrl+1～9、Ctrl+PgUp／PgDn 切換，Ctrl+Shift+T 重開剛關掉的分頁。</li>
+                  <li>「常用位置」可分類釘選資料夾；路徑列輸入 <code>\\nas</code> 可直接列出網路位置。</li>
+                  <li>空白鍵或懸停快速預覽，不擋住主視窗的獨立說明頁（F1）。</li>
+                </ul>
+                <h4>搜尋與整理</h4>
+                <ul>
+                  <li>搜尋支援多個詞、完整詞組、排除詞，以及 <code>ext:</code>、<code>size:</code>、<code>dm:</code>、<code>taken:</code> 等條件，結果依相關性排序，邊找邊插入。</li>
+                  <li>相片資料夾提供拍攝日期、尺寸、長度欄位，可依拍攝日期排序與搜尋。</li>
+                  <li>批次重新命名：尋找取代或加編號，即時對照改名前後，一次 Ctrl+Z 全部還原。</li>
+                </ul>
+                <h4>外觀與自訂</h4>
+                <ul>
+                  <li>八組主題（陶土、鼠尾草、海港、薰衣草、玫瑰、琥珀、湖水綠、石墨），每組都有淺色與深色。</li>
+                  <li>自製的選色視窗、可更換的側欄圖示、完整可自訂的快速鍵。</li>
+                </ul>
+                <p class="app-version">目前版本：v0.1.8（新增相片欄位與批次重新命名）。</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- MODEL CARDS START -->
 <div class="model-grid"><article class="model-card" data-category="model" aria-labelledby="model-title-0">
             <button class="model-image-button" type="button" data-model-image="./public/assets/projects/model-collection/Lamp.png" data-model-name="Lamp" aria-label="放大檢視 Lamp"><img src="./public/assets/projects/model-collection/Lamp-thumb.jpg" alt="Lamp 模型作品" loading="lazy" width="960" height="540" /></button>
             <div class="model-card-info"><p class="eyebrow">3D OBJECT / 01</p><h3 id="model-title-0">Lamp</h3>
@@ -144,55 +231,81 @@
             <div class="model-card-info"><p class="eyebrow">3D OBJECT / 12</p><h3 id="model-title-11">Traffic Ton</h3>
             <span class="model-still-label">圖片展示 · 點圖放大</span></div>
           </article></div>
-<!-- MODEL CARDS END -->
-        <article class="scene-project" data-category="scene" aria-labelledby="scene-title">
-          <div class="project-heading">
-            <div><p class="eyebrow">3D SCENE / 空間與光影</p><h3 id="scene-title">神社</h3></div>
-            <span class="project-tag">3D 場景布置</span>
-          </div>
-          <p class="gallery-intro">穿過鳥居，沿著石階走進林間。</p>
-          <div class="scene-switcher" role="group" aria-label="切換神社場景畫面">
-            <button class="gallery-button" type="button" data-scene-target="scene-film" aria-pressed="true" aria-controls="scene-film">▷ 場景導覽</button>
-            <button class="gallery-button" type="button" data-scene-target="scene-photo-1" aria-pressed="false" aria-controls="scene-photo-1">景色 01</button>
-            <button class="gallery-button" type="button" data-scene-target="scene-photo-2" aria-pressed="false" aria-controls="scene-photo-2">景色 02</button>
-            <button class="gallery-button" type="button" data-scene-target="scene-photo-3" aria-pressed="false" aria-controls="scene-photo-3">景色 03</button>
-          </div>
-          <div class="scene-stage">
-            <div id="scene-photo-1" class="scene-panel" hidden>
-              <button class="scene-photo" type="button" data-model-image="./public/assets/projects/scene-design/shrine-01.png" data-model-name="神社 · 景色 01" data-preview-kind="場景" aria-label="放大檢視神社景色 01"><img src="./public/assets/projects/scene-design/shrine-01.png" alt="神社場景：林間鳥居與石階" loading="lazy" /></button>
+          <!-- MODEL CARDS END -->
+
+          <article class="scene-project" data-glass data-category="scene" aria-labelledby="scene-title">
+            <div class="project-heading">
+              <div><p class="eyebrow">3D SCENE / 空間與光影</p><h3 id="scene-title">神社</h3></div>
+              <span class="project-tag">3D 場景布置</span>
             </div>
-            <div id="scene-photo-2" class="scene-panel" hidden>
-              <button class="scene-photo" type="button" data-model-image="./public/assets/projects/scene-design/shrine-02.png" data-model-name="神社 · 景色 02" data-preview-kind="場景" aria-label="放大檢視神社景色 02"><img src="./public/assets/projects/scene-design/shrine-02.png" alt="神社場景，第二個視角" loading="lazy" /></button>
+            <p class="gallery-intro">穿過鳥居，沿著石階走進林間。</p>
+            <div class="scene-switcher" role="group" aria-label="切換神社場景畫面">
+              <button class="gallery-button" type="button" data-scene-target="scene-film" aria-pressed="true" aria-controls="scene-film">▷ 場景導覽</button>
+              <button class="gallery-button" type="button" data-scene-target="scene-photo-1" aria-pressed="false" aria-controls="scene-photo-1">景色 01</button>
+              <button class="gallery-button" type="button" data-scene-target="scene-photo-2" aria-pressed="false" aria-controls="scene-photo-2">景色 02</button>
+              <button class="gallery-button" type="button" data-scene-target="scene-photo-3" aria-pressed="false" aria-controls="scene-photo-3">景色 03</button>
             </div>
-            <div id="scene-photo-3" class="scene-panel" hidden>
-              <button class="scene-photo" type="button" data-model-image="./public/assets/projects/scene-design/shrine-03.png" data-model-name="神社 · 景色 03" data-preview-kind="場景" aria-label="放大檢視神社景色 03"><img src="./public/assets/projects/scene-design/shrine-03.png" alt="神社場景，第三個視角" loading="lazy" /></button>
-            </div>
-            <div id="scene-film" class="scene-panel">
-              <div class="scene-video-wrap">
-              <iframe class="scene-video" src="https://www.youtube.com/embed/lpe_F0Ozpc0?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="神社場景導覽影片" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="scene-stage">
+              <div id="scene-photo-1" class="scene-panel" hidden>
+                <button class="scene-photo" type="button" data-model-image="./public/assets/projects/scene-design/shrine-01.png" data-model-name="神社 · 景色 01" data-preview-kind="場景" aria-label="放大檢視神社景色 01"><img src="./public/assets/projects/scene-design/shrine-01.png" alt="神社場景：林間鳥居與石階" loading="lazy" /></button>
               </div>
-              <a class="gallery-original" href="https://youtu.be/lpe_F0Ozpc0" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+              <div id="scene-photo-2" class="scene-panel" hidden>
+                <button class="scene-photo" type="button" data-model-image="./public/assets/projects/scene-design/shrine-02.png" data-model-name="神社 · 景色 02" data-preview-kind="場景" aria-label="放大檢視神社景色 02"><img src="./public/assets/projects/scene-design/shrine-02.png" alt="神社場景，第二個視角" loading="lazy" /></button>
+              </div>
+              <div id="scene-photo-3" class="scene-panel" hidden>
+                <button class="scene-photo" type="button" data-model-image="./public/assets/projects/scene-design/shrine-03.png" data-model-name="神社 · 景色 03" data-preview-kind="場景" aria-label="放大檢視神社景色 03"><img src="./public/assets/projects/scene-design/shrine-03.png" alt="神社場景，第三個視角" loading="lazy" /></button>
+              </div>
+              <div id="scene-film" class="scene-panel">
+                <div class="scene-video-wrap">
+                  <iframe class="scene-video" src="https://www.youtube.com/embed/lpe_F0Ozpc0?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="神社場景導覽影片" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <a class="gallery-original" href="https://youtu.be/lpe_F0Ozpc0" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+              </div>
             </div>
+            <p class="gallery-hint">三個視角，一段林間風景。點選圖片可放大欣賞。</p>
+          </article>
+        </section>
+
+        <section id="about" class="content-section" aria-labelledby="about-title">
+          <div class="section-head reveal" data-glass>
+            <p class="eyebrow">02 / ABOUT</p>
+            <h2 id="about-title">關於我</h2>
           </div>
-          <p class="gallery-hint">三個視角，一段林間風景。點選圖片可放大欣賞。</p>
-        </article>
-      </section>
-      <section id="about" class="content-section" aria-labelledby="about-title">
-        <p class="eyebrow">02 / ABOUT</p>
-        <h2 id="about-title">關於我</h2>
-      </section>
-      <section id="contact" class="content-section" aria-labelledby="contact-title">
-        <p class="eyebrow">03 / CONTACT</p>
-        <h2 id="contact-title">保持聯繫</h2>
-      </section>
-    </main>
+          <div class="info-card reveal" data-glass>
+            <dl class="info-list">
+              <div><dt>就讀科系</dt><dd data-todo>待補充</dd></div>
+              <div><dt>目標職位</dt><dd data-todo>待補充</dd></div>
+              <div><dt>一句話介紹</dt><dd data-todo>待補充</dd></div>
+              <div><dt>核心專長</dt><dd data-todo>待補充</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="contact" class="content-section" aria-labelledby="contact-title">
+          <div class="section-head reveal" data-glass>
+            <p class="eyebrow">03 / CONTACT</p>
+            <h2 id="contact-title">保持聯繫</h2>
+          </div>
+          <div class="info-card reveal" data-glass>
+            <dl class="info-list">
+              <div><dt>Email</dt><dd data-todo>待補充</dd></div>
+              <div><dt>社群／專業平台</dt><dd data-todo>待補充</dd></div>
+              <div><dt>履歷</dt><dd data-todo>待補充</dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer>© <span data-year>2026</span> <span lang="ja">ゆうの余白</span> · 建置中</footer>
+    </div>
+
     <dialog class="gallery-dialog" aria-labelledby="gallery-dialog-title">
       <div class="dialog-toolbar">
         <h2 id="gallery-dialog-title">日本色研 PCCS 排版</h2>
         <button type="button" class="gallery-button dialog-close" aria-label="關閉放大檢視" autofocus>關閉 ×</button>
       </div>
       <div class="dialog-image-area"><img class="dialog-image" width="1754" height="1240" alt="" /></div>
-<p class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="dialog-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <a class="gallery-original" target="_blank" rel="noopener">開啟完整尺寸圖片 ↗</a>
     </dialog>
     <dialog class="gallery-dialog model-dialog" aria-labelledby="model-dialog-title">
@@ -201,8 +314,5 @@
       <p class="model-viewer-hint"></p>
       <a class="gallery-original model-original" target="_blank" rel="noopener">在 Sketchfab 開啟 ↗</a>
     </dialog>
-    <footer>© <span data-year>2026</span> <span lang="ja">ゆうの余白</span> · 建置中</footer>
   </body>
 </html>
-
-
