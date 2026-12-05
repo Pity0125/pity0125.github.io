@@ -17,8 +17,8 @@ const CSS = `
 .lb-stage .c2{transform-origin:25% 4%;animation-duration:5s;animation-delay:-2s}
 .lb-stage .c3{transform-origin:34% 16%;animation-duration:7s;animation-delay:-4s}
 .lb-shafts{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;will-change:translate}
-.lb-shafts i{position:absolute;display:block;transform-origin:0 50%;border-radius:50%/50%;filter:blur(var(--lb-blur,7px));opacity:var(--lb-o,.5);animation:lb-shaft var(--lb-d,9s) ease-in-out infinite alternate;animation-delay:var(--lb-dl,0s)}
-.lb-shafts .glow{position:absolute;border-radius:50%;filter:blur(18px);animation:lb-shaft 10s ease-in-out infinite alternate}
+.lb-shafts i{position:absolute;display:block;transform-origin:0 50%;border-radius:50%/50%;filter:blur(var(--lb-blur,12px));opacity:var(--lb-o,.5);animation:lb-shaft var(--lb-d,9s) ease-in-out infinite alternate;animation-delay:var(--lb-dl,0s)}
+.lb-shafts .glow{position:absolute;border-radius:50%;filter:blur(28px);animation:lb-shaft 10s ease-in-out infinite alternate}
 @keyframes lb-shaft{from{opacity:calc(var(--lb-o,.5)*.7);translate:0 0}to{opacity:var(--lb-o,.5);translate:1.2% .8%}}
 .lb-stage .beams{mix-blend-mode:screen;animation:lb-glow 8s ease-in-out infinite alternate}
 @keyframes lb-sway{from{transform:skewX(0) scaleX(1)}to{transform:skewX(-.9deg) scaleX(1.008)}}
@@ -40,7 +40,8 @@ function makeShafts(night) {
   strips.forEach(([l, t, len, th, op], i) => {
     const el = document.createElement('i');
     el.style.cssText = `left:${l}%;top:${t}%;width:${len}%;height:${th}%;transform:rotate(${ANG}deg);--lb-o:${op};--lb-d:${7 + i * 1.3}s;--lb-dl:${-i * 1.7}s;`
-      + `background:linear-gradient(90deg,rgba(${c},1) 0%,rgba(${c},.75) 38%,rgba(${c},.32) 75%,rgba(${c},0) 100%);`;
+      + `background:linear-gradient(90deg,rgba(${c},0) 0%,rgba(${c},.55) 12%,rgba(${c},.8) 30%,rgba(${c},.34) 72%,rgba(${c},0) 100%);`
+      + `-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%);mask-image:linear-gradient(90deg,transparent 0%,#000 26%);`;
     wrap.appendChild(el);
   });
   const g = document.createElement('div');   // 窗口的亮暈

@@ -1,7 +1,5 @@
 // App 作品卡：切換畫面（放大檢視沿用 models.js 的對話框）。
-(() => {
-  const project = document.querySelector('.app-project');
-  if (!project) return;
+document.querySelectorAll('.app-project').forEach((project) => {
   const buttons = [...project.querySelectorAll('[data-app-target]')];
   const panels = [...project.querySelectorAll('.app-panel')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,4 +23,4 @@
       }
     });
   }));
-})();
+});

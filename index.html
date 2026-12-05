@@ -46,9 +46,15 @@
       <main id="main">
         <section id="home" class="hero" aria-labelledby="hero-title">
           <div class="hero-card" data-glass>
+            <div class="hero-deco" aria-hidden="true">
+              <span class="deco-ray deco-ray-a"></span><span class="deco-ray deco-ray-b"></span><span class="deco-ray deco-ray-c"></span>
+              <span class="deco-kanji" lang="ja">余白</span>
+              <span class="deco-ring"></span>
+              <span class="deco-dot d1"></span><span class="deco-dot d2"></span><span class="deco-dot d3"></span><span class="deco-dot d4"></span><span class="deco-dot d5"></span><span class="deco-dot d6"></span>
+            </div>
             <p class="eyebrow">PORTFOLIO / 互動展覽</p>
             <h1 id="hero-title" class="site-title" lang="ja">ゆうの余白</h1>
-            <p class="hero-lead">大學期間的作品展。編排、App、攝影、遊戲、模型與 3D 場景，依光線慢慢看。</p>
+            <p class="hero-lead">大學期間的作品展。編排、App、攝影、遊戲、模型與 <span style="white-space:nowrap">3D 場景</span>，依光線慢慢看。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#work">進入展覽</a>
               <a class="button" href="#category-title">作品分類</a>
@@ -165,6 +171,175 @@
                   <li>自製的選色視窗、可更換的側欄圖示、完整可自訂的快速鍵。</li>
                 </ul>
                 <p class="app-version">目前版本：v0.1.8（新增相片欄位與批次重新命名）。</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="app-project game-project" data-glass data-category="game" aria-labelledby="game-title">
+            <div class="project-heading">
+              <div><p class="eyebrow">遊戲 / 專題</p><h3 id="game-title">DRACO</h3></div>
+              <span class="project-tag">專題・動作遊戲</span>
+            </div>
+            <p class="project-meta">朝陽科技大學 資訊管理系 數位多媒體組・六人團隊專題（指導老師：吳信成 副教授）・Unreal Engine 5.6</p>
+            <p class="gallery-intro">第三人稱 3D 動作遊戲。玩家扮演白色小龍 Kane，在幽靈夥伴 XAVIER 的陪伴下穿過掛滿畫作的迴廊，挑戰盤踞在王座大廳的 Boss「RAVIEL（遺棄者）」。觀察招式、把握閃避與反擊的時機，並應對兩階段的戰鬥。</p>
+            <div class="scene-switcher game-switcher" role="group" aria-label="切換 DRACO 畫面與系統設計">
+              <span class="switcher-label">遊戲畫面</span>
+              <button class="gallery-button" type="button" data-app-target="dr-boss" aria-pressed="true" aria-controls="dr-boss">Boss 戰</button>
+              <button class="gallery-button" type="button" data-app-target="dr-hall" aria-pressed="false" aria-controls="dr-hall">入口長廊</button>
+              <button class="gallery-button" type="button" data-app-target="dr-logo" aria-pressed="false" aria-controls="dr-logo">主選單</button>
+              <button class="gallery-button" type="button" data-app-target="dr-combo" aria-pressed="false" aria-controls="dr-combo">地面連擊</button>
+              <button class="gallery-button" type="button" data-app-target="dr-dfx" aria-pressed="false" aria-controls="dr-dfx">閃避殘影</button>
+              <button class="gallery-button" type="button" data-app-target="dr-p1" aria-pressed="false" aria-controls="dr-p1">Boss 第一階段</button>
+              <button class="gallery-button" type="button" data-app-target="dr-p2" aria-pressed="false" aria-controls="dr-p2">Boss 第二階段</button>
+              <button class="gallery-button" type="button" data-app-target="dr-gem" aria-pressed="false" aria-controls="dr-gem">寶石光環</button>
+              <button class="gallery-button" type="button" data-app-target="dr-sky" aria-pressed="false" aria-controls="dr-sky">夜空與極光</button>
+              <button class="gallery-button" type="button" data-app-target="dr-opt" aria-pressed="false" aria-controls="dr-opt">設定介面</button>
+              <button class="gallery-button" type="button" data-app-target="dr-pause" aria-pressed="false" aria-controls="dr-pause">暫停選單</button>
+              <button class="gallery-button" type="button" data-app-target="dr-death" aria-pressed="false" aria-controls="dr-death">死亡畫面</button>
+              <button class="gallery-button" type="button" data-app-target="dr-kx" aria-pressed="false" aria-controls="dr-kx">Kane 與 XAVIER</button>
+              <button class="gallery-button" type="button" data-app-target="dr-rav" aria-pressed="false" aria-controls="dr-rav">Boss RAVIEL</button>
+              <span class="switcher-label">系統設計</span>
+              <button class="gallery-button" type="button" data-app-target="dr-fgame" aria-pressed="false" aria-controls="dr-fgame">遊戲流程</button>
+              <button class="gallery-button" type="button" data-app-target="dr-fset" aria-pressed="false" aria-controls="dr-fset">設定流程</button>
+              <button class="gallery-button" type="button" data-app-target="dr-fcomb" aria-pressed="false" aria-controls="dr-fcomb">戰鬥流程</button>
+              <button class="gallery-button" type="button" data-app-target="dr-fai" aria-pressed="false" aria-controls="dr-fai">Boss AI</button>
+              <button class="gallery-button" type="button" data-app-target="dr-sp" aria-pressed="false" aria-controls="dr-sp">玩家狀態</button>
+              <button class="gallery-button" type="button" data-app-target="dr-sb" aria-pressed="false" aria-controls="dr-sb">Boss 狀態</button>
+              <button class="gallery-button" type="button" data-app-target="dr-farch" aria-pressed="false" aria-controls="dr-farch">系統架構</button>
+            </div>
+            <div class="app-stage">
+              <div id="dr-boss" class="app-panel">
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/boss-arena.webp" data-model-name="DRACO · Boss 戰" data-preview-kind="遊戲" aria-label="放大檢視：Boss 戰"><img src="./public/assets/projects/draco/boss-arena.webp" alt="Boss 戰畫面" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">Boss RAVIEL「遺棄者」登場：頂端是 Boss 生命與護盾，左下是玩家生命與體力。</p>
+              </div>
+              <div id="dr-hall" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/art-hall.webp" data-model-name="DRACO · 入口長廊" data-preview-kind="遊戲" aria-label="放大檢視：入口長廊"><img src="./public/assets/projects/draco/art-hall.webp" alt="入口長廊" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">玩家操作 Kane 沿紅毯穿過掛滿畫作的長廊，盡頭的 Boss 之門通往王座大廳；夥伴 XAVIER 在旁跟隨。</p>
+              </div>
+              <div id="dr-logo" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/logo.webp" data-model-name="DRACO · 主選單" data-preview-kind="遊戲" aria-label="放大檢視：主選單"><img src="./public/assets/projects/draco/logo.webp" alt="主選單與標題" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">火焰造型的 DRACO 標題 Logo，搭配 START、OPTIONS、QUIT 三個選項。</p>
+              </div>
+              <div id="dr-combo" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/combo.webp" data-model-name="DRACO · 地面連擊" data-preview-kind="遊戲" aria-label="放大檢視：地面連擊"><img src="./public/assets/projects/draco/combo.webp" alt="地面連擊" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">滑鼠左鍵施放三段連擊，揮出紅藍光芒的劍刃，命中時有頓幀與受擊閃光。</p>
+              </div>
+              <div id="dr-dfx" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/dodge-fx.webp" data-model-name="DRACO · 閃避殘影" data-preview-kind="遊戲" aria-label="放大檢視：閃避殘影"><img src="./public/assets/projects/draco/dodge-fx.webp" alt="閃避殘影特效" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">閃避期間無敵，並留下粉紅色的殘影特效。</p>
+              </div>
+              <div id="dr-p1" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/boss-p1.webp" data-model-name="DRACO · Boss 第一階段" data-preview-kind="遊戲" aria-label="放大檢視：Boss 第一階段"><img src="./public/assets/projects/draco/boss-p1.webp" alt="Boss 第一階段" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">第一階段（生命值 700）：火焰、地圖砲、衝刺、追蹤飛彈等招式，地面有警示圈提示範圍。</p>
+              </div>
+              <div id="dr-p2" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/boss-p2.webp" data-model-name="DRACO · Boss 第二階段" data-preview-kind="遊戲" aria-label="放大檢視：Boss 第二階段"><img src="./public/assets/projects/draco/boss-p2.webp" alt="Boss 第二階段" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">第二階段（生命值 200）：場地升起平台並出現毒液地板，迫使玩家改變走位。</p>
+              </div>
+              <div id="dr-gem" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/gem-aura.webp" data-model-name="DRACO · 寶石光環" data-preview-kind="遊戲" aria-label="放大檢視：寶石光環"><img src="./public/assets/projects/draco/gem-aura.webp" alt="寶石光環特效" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">Niagara 與材質製作的寶石光環特效。</p>
+              </div>
+              <div id="dr-sky" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/aurora-sky.webp" data-model-name="DRACO · 夜空與極光" data-preview-kind="遊戲" aria-label="放大檢視：夜空與極光"><img src="./public/assets/projects/draco/aurora-sky.webp" alt="夜空與極光" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">以 HLSL 材質製作的夜空：星星、月亮、流星與極光。</p>
+              </div>
+              <div id="dr-opt" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/options-video.webp" data-model-name="DRACO · 設定介面" data-preview-kind="遊戲" aria-label="放大檢視：設定介面"><img src="./public/assets/projects/draco/options-video.webp" alt="設定介面（畫面分頁）" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">設定分為聲音、畫面、按鍵三個分頁；畫面分頁可調整顯示模式、解析度、FPS 與各項畫質。</p>
+              </div>
+              <div id="dr-pause" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/pause.webp" data-model-name="DRACO · 暫停選單" data-preview-kind="遊戲" aria-label="放大檢視：暫停選單"><img src="./public/assets/projects/draco/pause.webp" alt="暫停選單" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">遊戲中按 Tab 開啟，可繼續、開啟設定或返回主選單。</p>
+              </div>
+              <div id="dr-death" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/death.webp" data-model-name="DRACO · 死亡畫面" data-preview-kind="遊戲" aria-label="放大檢視：死亡畫面"><img src="./public/assets/projects/draco/death.webp" alt="死亡畫面" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">生命值歸零時顯示「YOU DIED」，之後返回主選單。</p>
+              </div>
+              <div id="dr-kx" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/kane-xavier.webp" data-model-name="DRACO · Kane 與 XAVIER" data-preview-kind="遊戲" aria-label="放大檢視：Kane 與 XAVIER"><img src="./public/assets/projects/draco/kane-xavier.webp" alt="Kane 與 XAVIER" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">玩家角色白色小龍 Kane，與漂浮在身旁的淡藍色幽靈夥伴 XAVIER。</p>
+              </div>
+              <div id="dr-rav" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/raviel.webp" data-model-name="DRACO · Boss RAVIEL" data-preview-kind="遊戲" aria-label="放大檢視：Boss RAVIEL"><img src="./public/assets/projects/draco/raviel.webp" alt="Boss RAVIEL" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">盤踞在王座大廳的 Boss，黑白相間的魔物，身上鑲有青綠色水晶。</p>
+              </div>
+              <div id="dr-fgame" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/flow-game.webp" data-model-name="DRACO · 遊戲流程" data-preview-kind="系統設計" aria-label="放大檢視：遊戲流程"><img src="./public/assets/projects/draco/flow-game.webp" alt="遊戲流程圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">主選單、迴廊、Boss 之門、兩階段戰鬥到死亡或勝利的完整流程。</p>
+              </div>
+              <div id="dr-fset" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/flow-settings.webp" data-model-name="DRACO · 設定流程" data-preview-kind="系統設計" aria-label="放大檢視：設定流程"><img src="./public/assets/projects/draco/flow-settings.webp" alt="設定功能流程圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">開啟設定、調整、套用，到顯示模式 15 秒確認與還原的流程。</p>
+              </div>
+              <div id="dr-fcomb" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/flow-combat.webp" data-model-name="DRACO · 戰鬥流程" data-preview-kind="系統設計" aria-label="放大檢視：戰鬥流程"><img src="./public/assets/projects/draco/flow-combat.webp" alt="戰鬥子系統流程圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">攻擊輸入、連段、命中追蹤到傷害、韌性與硬直的戰鬥子系統流程。</p>
+              </div>
+              <div id="dr-fai" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/flow-bossai.webp" data-model-name="DRACO · Boss AI" data-preview-kind="系統設計" aria-label="放大檢視：Boss AI"><img src="./public/assets/projects/draco/flow-bossai.webp" alt="Boss AI 子系統流程圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">以行為樹與黑板依距離、冷卻與階段選擇招式的流程。</p>
+              </div>
+              <div id="dr-sp" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/state-player.webp" data-model-name="DRACO · 玩家狀態" data-preview-kind="系統設計" aria-label="放大檢視：玩家狀態"><img src="./public/assets/projects/draco/state-player.webp" alt="玩家角色狀態圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">待機、移動、跳躍、攻擊、閃避、受擊與死亡之間的轉換。</p>
+              </div>
+              <div id="dr-sb" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/state-boss.webp" data-model-name="DRACO · Boss 狀態" data-preview-kind="系統設計" aria-label="放大檢視：Boss 狀態"><img src="./public/assets/projects/draco/state-boss.webp" alt="Boss 狀態圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">待命、第一階段、階段轉換、第二階段與死亡的狀態轉換。</p>
+              </div>
+              <div id="dr-farch" class="app-panel" hidden>
+                <button class="scene-photo app-shot" type="button" data-model-image="./public/assets/projects/draco/flow-arch.webp" data-model-name="DRACO · 系統架構" data-preview-kind="系統設計" aria-label="放大檢視：系統架構"><img src="./public/assets/projects/draco/flow-arch.webp" alt="系統架構圖" loading="lazy" decoding="async" /></button>
+                <p class="app-caption">介面、遊戲框架、遊戲邏輯、系統服務與引擎五層架構。</p>
+              </div>
+            </div>
+            <p class="gallery-hint">畫面為遊戲實機截圖，流程圖與狀態圖取自專題軟體設計文件；點選圖片可放大檢視。</p>
+            <details class="app-details">
+              <summary>詳細介紹</summary>
+              <div class="app-details-body">
+                <h4>專題簡介</h4>
+                <p>近年來以 Boss 戰為核心的動作遊戲相當受歡迎：玩家必須觀察敵人招式、把握閃避與反擊時機，勝利時也有強烈的成就感。本組成員皆喜愛動作遊戲，因此以 Unreal Engine 5 為平台，結合角色、場景、特效、音效與介面設計，製作這款《DRACO》。</p>
+                <ul>
+                  <li>完整實踐遊戲開發流程：從企劃、建模與動畫、程式邏輯、特效與音效到介面整合。</li>
+                  <li>打造具打擊感的戰鬥體驗：三段連擊、空中攻擊、蓄力斬、閃避無敵時間，搭配頓幀、震動與受擊閃光。</li>
+                  <li>設計具挑戰性的 Boss AI：以行為樹與黑板規劃招式選擇、韌性硬直與二階段轉換。</li>
+                  <li>培養團隊協作能力：以 Git 與 GitHub 進行版本控制與分工。</li>
+                </ul>
+                <h4>玩法與操作</h4>
+                <ul>
+                  <li>平台為 PC（Windows 10／11，64 位元），以鍵盤滑鼠操作為主，部分動作支援手把。</li>
+                  <li>預設按鍵：W／A／S／D 移動、滑鼠移動視角、左鍵攻擊、空白鍵跳躍、按住 F 蓄力攻擊、左 Shift／右鍵閃避、Tab 暫停、Esc 在設定介面返回；按鍵可在設定介面的「按鍵」分頁重新綁定。</li>
+                  <li>流程：主選單 → 迴廊場景 → 穿過 Boss 之門 → Boss 開場演出 → 第一階段 → 第二階段 → 擊敗 Boss；生命值歸零則顯示「YOU DIED」並返回主選單。</li>
+                </ul>
+                <h4>戰鬥系統</h4>
+                <ul>
+                  <li><strong>三種攻擊</strong>：地面三段連擊、跳躍中的空中攻擊（落地即中斷）、按住 F 的蓄力斬；攻擊時會自動轉向一定距離內最近的目標。</li>
+                  <li><strong>命中判定</strong>：動畫通知在揮擊影格觸發，沿武器插槽做多球體追蹤，同一招式對同一目標只計算一次。</li>
+                  <li><strong>打擊回饋</strong>：命中時產生頓幀、模型震動、受擊閃光、鏡頭震動與命中特效。</li>
+                  <li><strong>閃避與體力</strong>：閃避期間無敵並留下粉紅色殘影；閃避消耗體力，體力不足時無法閃避，體力會隨時間自動回復。</li>
+                  <li><strong>夥伴 XAVIER</strong>：以平滑旋轉跟隨 Kane，並在 Kane 攻擊時同步施放對應的動作。</li>
+                </ul>
+                <h4>Boss 設計</h4>
+                <ul>
+                  <li>Boss RAVIEL 由行為樹與黑板控制，依距離、冷卻時間與階段選擇招式，擁有火焰、地圖砲、衝刺、迴旋、投石、追蹤飛彈、平台火球與末日爆炸等十餘種招式。</li>
+                  <li>第一階段生命值 700：韌性歸零會進入 5 秒硬直；5 秒內連續被命中 3 次，Boss 會施放擊退招式把玩家推開。</li>
+                  <li>第二階段生命值 200：Boss 傳送到場地中央，升起平台並生成毒液地板，同時切換戰鬥音樂；階段內會在平台火球、投石與終極技之間輪替。</li>
+                </ul>
+                <h4>介面與設定</h4>
+                <ul>
+                  <li>整體為黑、白、灰的暗色調，搭配哥德式花紋邊框與柔和發光，呈現暗黑奇幻風格。</li>
+                  <li>HUD：玩家血量與體力在左下角，Boss 血條在畫面上方，避免遮擋戰鬥畫面。另有主選單、暫停選單、Boss 名稱顯示與死亡畫面。</li>
+                  <li>設定系統以 C++ 實作：聲音（總音量、音樂、音效、介面音效，拖曳即可試聽）、畫面（顯示模式、解析度、FPS 上限、垂直同步、渲染比例與各項畫質）、按鍵（自訂並存檔）。變更顯示模式時會跳出確認視窗，15 秒內沒有保留就自動還原。</li>
+                </ul>
+                <h4>系統架構</h4>
+                <p>系統分為五層：介面層（UMG Widget）、遊戲框架層（GameMode、HUD、PlayerController）、遊戲邏輯層（玩家角色、Boss 與關卡機關）、系統服務層（C++ 設定模組與 Enhanced Input）、引擎層（Lumen、Niagara、動畫、AI、Audio、Sequencer）。戰鬥、生命、打擊回饋與鎖定等功能皆做成 Actor Component，可重複套用在不同角色上。</p>
+                <h4>使用工具</h4>
+                <ul>
+                  <li>引擎與程式：Unreal Engine 5.6（Enhanced Input、UMG／CommonUI、Niagara、Behavior Tree、Sequencer）；C++ 與 Blueprint；Visual Studio 2022、Visual Studio Code。</li>
+                  <li>美術與音效：Autodesk Maya、Blender、ZBrush、Adobe Substance 3D、CLIP STUDIO PAINT、REAPER。</li>
+                  <li>協作與文件：Git、GitHub、GitHub Desktop；流程圖與架構圖以 Mermaid 繪製；OBS Studio 與 Movie Render Queue 錄製與輸出影片。</li>
+                </ul>
+                <p class="app-version">目前為單機版本，不含資料庫與多人連線；遊戲設定存於 GameUserSettings.ini，按鍵設定存於 Enhanced Input 使用者設定。</p>
               </div>
             </details>
           </article>

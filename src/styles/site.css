@@ -91,7 +91,7 @@ nav a:hover { background: var(--chip); }
 /* ───── 版面 ───── */
 main, footer { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 .hero { display: flex; align-items: flex-start; padding-block: clamp(24px, 5vh, 56px) 0; }
-.hero-card { --r: 36px; width: min(580px, 100%); padding: clamp(24px, 4vw, 44px); }
+.hero-card { --r: 36px; width: 100%; padding: clamp(24px, 4vw, 44px); }
 .site-title { margin: 8px 0 12px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 7vw, 4.8rem); letter-spacing: 0.06em; line-height: 1.3; }
 .hero-lead { margin: 0 0 24px; color: var(--color-muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -145,7 +145,7 @@ h3[id], h2[id] { scroll-margin-top: 112px; }
 .category-paper { position: relative; display: flex; align-items: center; justify-content: center; width: min(100%, 122px); height: var(--paper-height); padding: 52px 8px 36px; border: 1px solid var(--glass-edge); border-radius: 4px; background: linear-gradient(105deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.1) 46%, rgb(0 0 0 / 0.03)), var(--glass-fallback); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); box-shadow: 6px 12px 18px rgb(60 38 24 / 0.14); transform-origin: 50% 17px; will-change: transform; }
 .category-paper::before { content: ''; position: absolute; top: 13px; left: calc(50% - 3px); width: 6px; height: 6px; border: 1px solid var(--color-accent); border-radius: 50%; background: var(--color-bg); }
 .category-number { position: absolute; top: 33px; left: 0; width: 100%; text-align: center; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--color-muted); }
-.category-name { writing-mode: vertical-rl; text-orientation: upright; font-size: clamp(1.5rem, 2vw, 1.85rem); letter-spacing: 0.2em; line-height: 1.4; }
+.category-name { text-orientation: upright; font-size: clamp(1.5rem, 2vw, 1.85rem); letter-spacing: 0.2em; line-height: 1.4; }
 .category-latin { writing-mode: horizontal-tb; letter-spacing: 0.06em; }
 .category-3d { text-combine-upright: all; letter-spacing: 0; }
 .category-tag:hover .category-paper { border-color: var(--color-accent); box-shadow: 8px 16px 24px rgb(60 38 24 / 0.2); }
@@ -317,3 +317,33 @@ html.gallery-open { overflow: hidden; }
 .cert[open] summary::after { content: '收合 －'; }
 .cert summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 14px; }
 .cert img { display: block; width: 100%; height: auto; border-top: 1px solid var(--color-line, rgba(120, 90, 60, 0.25)); }
+
+/* DRACO（遊戲專題） */
+.project-meta { margin: 0 0 6px; color: var(--color-muted); font-size: 0.92rem; letter-spacing: 0.03em; }
+.game-switcher { align-items: center; }
+.switcher-label { flex-basis: 100%; margin-top: 6px; font-size: 0.82rem; letter-spacing: 0.14em; color: var(--color-muted); }
+.switcher-label:first-child { margin-top: 0; }
+.app-caption { margin: 10px auto 0; max-width: 46rem; text-align: center; color: var(--color-muted); font-size: 0.95rem; }
+.app-details-body strong { font-weight: 600; }
+.game-project .app-shot img { max-height: 74vh; width: auto; max-width: 100%; margin-inline: auto; object-fit: contain; }
+
+/* 首頁卡片裝飾 */
+.hero-card { position: relative; overflow: hidden; }
+.hero-card > :not(.hero-deco) { position: relative; z-index: 1; }
+.hero-deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.deco-kanji { position: absolute; right: clamp(24px, 6%, 80px); top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-size: clamp(5rem, 13vw, 11rem); letter-spacing: 0.08em; line-height: 1; color: var(--color-text); opacity: 0.08; direction: ltr; unicode-bidi: isolate; }
+.deco-ring { position: absolute; right: clamp(-60px, -2%, 0px); top: -90px; width: 320px; height: 320px; border-radius: 50%; border: 1px solid var(--color-accent); opacity: 0.22; box-shadow: inset 0 0 0 28px transparent, 0 0 0 40px color-mix(in srgb, var(--color-accent) 6%, transparent); }
+.deco-ray { position: absolute; top: -20%; height: 140%; width: 54px; transform: rotate(31deg); transform-origin: top; background: linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 0%, transparent), color-mix(in srgb, var(--color-accent) 16%, transparent) 40%, transparent); filter: blur(6px); }
+.deco-ray-a { right: 38%; }
+.deco-ray-b { right: 24%; width: 90px; opacity: 0.7; }
+.deco-ray-c { right: 10%; width: 36px; }
+.deco-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); opacity: 0.4; animation: deco-float 7s ease-in-out infinite; }
+.deco-dot.d1 { right: 30%; top: 22%; animation-delay: -1s; }
+.deco-dot.d2 { right: 18%; top: 68%; width: 4px; height: 4px; animation-delay: -3s; }
+.deco-dot.d3 { right: 44%; top: 78%; width: 8px; height: 8px; animation-delay: -5s; }
+.deco-dot.d4 { right: 8%; top: 28%; width: 4px; height: 4px; animation-delay: -2s; }
+.deco-dot.d5 { right: 52%; top: 18%; width: 5px; height: 5px; animation-delay: -4s; }
+.deco-dot.d6 { right: 26%; top: 48%; width: 3px; height: 3px; animation-delay: -6s; }
+@keyframes deco-float { 0%, 100% { transform: translateY(0); opacity: 0.25; } 50% { transform: translateY(-14px); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .deco-dot { animation: none; } }
+@media (max-width: 720px) { .deco-kanji { font-size: 5rem; right: 12px; opacity: 0.06; } .deco-ring, .deco-ray-a { display: none; } }
