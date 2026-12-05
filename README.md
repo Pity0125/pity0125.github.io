@@ -12,4 +12,4 @@ node scripts/preview.cjs
 `node scripts/sync-models.cjs`（讀取 `content/projects/models.json`，改寫 index.html 內標記區段）。
 
 ## 文件
-見 `docs/`，改版說明在 `docs/07-three-glass-redesign.md`。舊版首頁備份為 `index.legacy.html`。
+見 `docs/`，改版說明在 `docs/07-three-glass-redesign.md`。
