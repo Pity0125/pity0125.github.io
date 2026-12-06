@@ -20,6 +20,7 @@
     <script src="./src/scripts/scene.js" defer></script>
     <script src="./src/scripts/app.js" defer></script>
     <script src="./src/scripts/categories.js" defer></script>
+    <script src="./src/scripts/polaroids.js" defer></script>
     <script type="module" src="./src/scripts/stage.js"></script>
   </head>
   <body>
@@ -59,6 +60,11 @@
               <a class="button button-primary" href="#work">進入展覽</a>
               <a class="button" href="#category-title">作品分類</a>
             </div>
+          </div>
+          <div class="hero-polaroids" role="group" aria-label="精選作品">
+            <button class="polaroid" type="button" data-polaroid="game" style="--tilt:-4deg;--lift:6px"><span class="polaroid-tape" aria-hidden="true"></span><img src="./public/assets/home/polaroid-game.webp" alt="" width="352" height="400" loading="lazy" decoding="async" /><span class="polaroid-label">遊戲</span></button>
+            <button class="polaroid" type="button" data-polaroid="app" style="--tilt:2.5deg;--lift:-14px"><span class="polaroid-tape" aria-hidden="true"></span><img src="./public/assets/home/polaroid-app.webp" alt="" width="352" height="400" loading="lazy" decoding="async" /><span class="polaroid-label latin">App</span></button>
+            <button class="polaroid" type="button" data-polaroid="layout" style="--tilt:-2deg;--lift:10px"><span class="polaroid-tape" aria-hidden="true"></span><img src="./public/assets/home/polaroid-layout.webp" alt="" width="352" height="400" loading="lazy" decoding="async" /><span class="polaroid-label">編排</span></button>
           </div>
         </section>
 
